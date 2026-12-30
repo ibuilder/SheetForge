@@ -18,20 +18,9 @@ yanked = "deny"
 # is the outcome that actually costs us a real advisory later.
 unmaintained = "workspace"
 #
-# Each exception below was added 2026-12-30. Revisit by 2027-03-31, or as soon as the named release
-# exists, and delete the line. Do not add one without saying why it cannot be reached here.
+# The exception below was added 2026-12-30. Revisit by 2027-03-31, or as soon as chrono is
+# replaced, and delete the line. Do not add one without saying why it cannot be reached here.
 ignore = [
-    # zip 4.6.1 arrives only through tauri-plugin-updater 2.11.0, the newest 2.x release, which pins
-    # it. The updater opens a zip on Windows alone, and only after verify_signature has accepted the
-    # download against the public key in the app. Whoever could plant a hostile zip could already
-    # sign an installer. Our releases do not use zipped Windows payloads either. Delete these when
-    # the updater moves to a patched zip.
-    { id = "RUSTSEC-2026-0367", reason = "zip via tauri-plugin-updater; opened only after signature check" },
-    { id = "RUSTSEC-2026-0368", reason = "zip via tauri-plugin-updater; opened only after signature check" },
-    { id = "RUSTSEC-2026-0369", reason = "zip via tauri-plugin-updater; opened only after signature check" },
-    { id = "RUSTSEC-2026-0429", reason = "zip via tauri-plugin-updater; opened only after signature check" },
-    { id = "RUSTSEC-2026-0545", reason = "zip via tauri-plugin-updater; opened only after signature check" },
-    { id = "RUSTSEC-2026-0548", reason = "zip via tauri-plugin-updater; opened only after signature check" },
     # chrono is unmaintained, which is not a known vulnerability. It is a direct dependency, so this
     # one is ours to fix: move timestamps to jiff or time. That touches stored values and the IPC
     # contract, so it needs its own change with a migration test.

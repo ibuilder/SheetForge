@@ -190,7 +190,7 @@ is covered by the updater plugin's own tests, not by ours.
 
 ## Build from source
 
-Needs [Node 20.11+](https://nodejs.org), [Rust 1.82+](https://rustup.rs) and the platform
+Needs [Node 20.11+](https://nodejs.org), [Rust 1.94+](https://rustup.rs) and the platform
 toolchain Tauri requires ([prerequisites](https://tauri.app/start/prerequisites/)).
 
 ```bash
