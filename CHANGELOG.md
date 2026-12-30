@@ -6,6 +6,11 @@ break that touches stored data will say so here with a migration note.
 
 ## [Unreleased]
 
+## [0.1.3] — 2026-12-30
+
+**A hardening release.** 0.1.2 was built but never published, so this is the first published release
+that can check for updates.
+
 ### Added
 
 - **Importing a set reads the sheet number off every drawing in it.** Until now the title blocks of
@@ -36,6 +41,8 @@ break that touches stored data will say so here with a migration note.
 
 ### Changed
 
+- **Built on Tauri 2.13**, with its plugins to match. Building from source now needs Rust 1.94 or
+  newer; it was 1.82.
 - **Dependencies brought up to date**, as eight updates merged and tested together rather than one
   at a time: pdf.js 6.3.289, the Tauri plugins, `uuid`, `log` and `sha2` 0.11 on the Rust side, and
   in the tooling Vitest 5, ESLint 10.10, Playwright 1.63 and TypeScript 7, which the interface is
@@ -45,11 +52,11 @@ break that touches stored data will say so here with a migration note.
 
 ### Security
 
-- **Known vulnerabilities in dependencies.** The updater's TLS library (`rustls`) and the bundled
-  SQLite had published advisories; both are updated, along with every other flagged crate that has a
-  fixed release, and the JavaScript build and test tools. Seven advisories are excepted in
-  `deny.toml`, each with its reason: six in a `zip` version the updater pins and opens only after
-  checking the signature, and one saying `chrono` is unmaintained, which still needs replacing.
+- **Known vulnerabilities in dependencies.** The updater's TLS library (`rustls`), its zip library
+  and the bundled SQLite had published advisories. All are updated, along with every other flagged
+  crate and the flagged build and test tools. One moderate advisory is left in `minimatch`, reached
+  only by the linter. `chrono` is now marked unmaintained; it has no known vulnerability, and
+  `deny.toml` records it as still to be replaced.
 
 - **Refusals are written to the audit trail.** The engineering rules have always required it, and
   no released build ever did: the only two refusals that were recorded were capability checks, and
@@ -164,6 +171,13 @@ break that touches stored data will say so here with a migration note.
 - **Every declared version is checked to agree.** 0.1.2 was cut with the interface package still at
   0.1.1. Seven fields across six files declare the version and no tool reads another's, so CI now
   fails when they disagree.
+
+### Known limitations
+
+- **The installers are not code-signed**, so SmartScreen and Gatekeeper warn on first run.
+- **The updater has never delivered an update.** Copies of 0.1.1 have no update check and need one
+  manual reinstall.
+- **pdf.js, which parses every drawing, is not fuzzed here.** It is still the largest security gap.
 
 ## [0.1.2] — 2026-09-12
 

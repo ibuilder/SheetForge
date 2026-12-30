@@ -20,7 +20,7 @@ and somebody else's copyright.
 
 ## Getting set up
 
-Needs Node 20.11+, Rust 1.82+, and the [Tauri prerequisites](https://tauri.app/start/prerequisites/)
+Needs Node 20.11+, Rust 1.94+, and the [Tauri prerequisites](https://tauri.app/start/prerequisites/)
 for your platform.
 
 ```bash
