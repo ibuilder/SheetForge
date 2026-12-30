@@ -6,6 +6,11 @@ break that touches stored data will say so here with a migration note.
 
 ## [Unreleased]
 
+### Changed
+
+- **pdf.js raised to 6.4.299**, and the lint, browser-test and icon tools brought up to date. The last
+  open advisory in the build tools, in `minimatch`, is closed with them.
+
 ## [0.1.3] — 2026-12-30
 
 **A hardening release.** 0.1.2 was built but never published, so this is the first published release
