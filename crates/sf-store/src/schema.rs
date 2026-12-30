@@ -264,8 +264,8 @@ mod tests {
     #[test]
     fn every_migration_says_what_it_does() {
         for migration in MIGRATIONS {
-            assert!(!migration.description.trim().is_empty());
-            assert!(!migration.sql.trim().is_empty());
+            assert_ne!(migration.description.trim(), "");
+            assert_ne!(migration.sql.trim(), "");
         }
     }
 
