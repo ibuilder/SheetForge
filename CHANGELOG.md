@@ -6,6 +6,16 @@ break that touches stored data will say so here with a migration note.
 
 ## [Unreleased]
 
+### Changed
+
+- **pdf.js raised to 6.4.299**, and the lint, browser-test and icon tools brought up to date. The last
+  open advisory in the build tools, in `minimatch`, is closed with them.
+
+### Fixed
+
+- **Sheets in the register answer to voice control.** Each row was announced with different words
+  than it shows, so saying what was on screen did not select it.
+
 ## [0.1.3] — 2026-12-30
 
 **A hardening release.** 0.1.2 was built but never published, so this is the first published release

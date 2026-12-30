@@ -71,6 +71,12 @@ const KNOWN_UPSTREAM: Record<string, string> = {
   // navigation for paging and zoom.
   "scrollable-region-focusable":
     "the drawing scroller cannot be focused, so scrolling it needs a pointer",
+
+  // The engine's sheet cards show one wording and announce another. Somebody using voice control
+  // says the words on the card, and the card does not answer to them. Found by axe 4.14. The same
+  // defect in this project's own sheet register was fixed rather than excused.
+  "label-content-name-mismatch":
+    "engine sheet cards are announced with different words than they show, so voice control misses them",
 };
 
 test.describe("accessibility", () => {
@@ -216,7 +222,13 @@ test.describe("accessibility", () => {
       .analyze();
 
     const serious = violations.filter((v) => SERIOUS.includes(v.impact as never));
-    const ours = serious.filter((violation) => !(violation.id in KNOWN_UPSTREAM));
+    // An exception covers the engine's markup only. The same defect on something this project drew
+    // is still ours, whatever the rule is called.
+    const ours = serious.filter(
+      (violation) =>
+        !(violation.id in KNOWN_UPSTREAM) ||
+        violation.nodes.some((node) => /class="[^"]*\bsf-/.test(node.html)),
+    );
 
     expect(
       ours.length,

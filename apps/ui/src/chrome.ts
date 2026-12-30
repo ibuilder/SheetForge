@@ -739,7 +739,8 @@ export function mountChrome(root: HTMLElement, handlers: ChromeHandlers): Chrome
         const label = row.number ?? `Page ${row.page}`;
         button.append(element("span", { class: "sf-register-number" }, label));
         if (row.title) {
-          button.append(element("span", { class: "sf-register-title" }, row.title));
+          // The space is for software that reads the row as one string; the layout ignores it.
+          button.append(" ", element("span", { class: "sf-register-title" }, row.title));
         }
 
         const marks = element("span", { class: "sf-register-marks" });
@@ -750,17 +751,19 @@ export function mountChrome(root: HTMLElement, handlers: ChromeHandlers): Chrome
           // Text, not a colour or a shade. Somebody who cannot tell grey from black still has to
           // be able to see that nobody has checked this number — and it is exactly the reader who
           // most needs to know before quoting it.
-          marks.append(element("span", { class: "sf-register-unchecked" }, "unchecked"));
+          marks.append(" ", element("span", { class: "sf-register-unchecked" }, "unchecked"));
         }
-        if (marks.childElementCount > 0) button.append(marks);
+        if (marks.childElementCount > 0) button.append(" ", marks);
 
         // The whole row announced as one thing, so a screen reader gets the sheet rather than
-        // three fragments, and says outright whether it has been checked.
+        // three fragments, and says outright whether it has been checked. It repeats the words on
+        // the row, in the same order, before adding any: somebody using voice control says what
+        // they can see, and a name that rewords it does not answer to that.
         button.setAttribute(
           "aria-label",
           `${label}${row.title ? `, ${row.title}` : ""}` +
-            `${row.revision ? `, revision ${row.revision}` : ""}` +
-            `, page ${row.page}${row.confirmed ? "" : ", not confirmed by a person"}`,
+            `${row.revision ? `, Rev ${row.revision}` : ""}` +
+            `${row.confirmed ? "" : ", unchecked, not confirmed by a person"}, page ${row.page}`,
         );
         button.addEventListener("click", () => handlers.onSelectSheet(row.page));
         item.append(button);
