@@ -847,7 +847,7 @@ mod tests {
         }
         assert_eq!(package.manifest().format, PACKAGE_FORMAT);
         assert_eq!(package.manifest().project_name, "Riverside Tower");
-        assert!(package.manifest().sources.is_empty());
+        assert_eq!(package.manifest().sources, [] as [SourceEntry; 0]);
     }
 
     #[test]
@@ -917,7 +917,7 @@ mod tests {
             0,
             "nothing may be written"
         );
-        assert!(package.manifest().sources.is_empty());
+        assert_eq!(package.manifest().sources, [] as [SourceEntry; 0]);
     }
 
     #[test]

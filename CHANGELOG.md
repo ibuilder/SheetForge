@@ -45,6 +45,12 @@ break that touches stored data will say so here with a migration note.
 
 ### Security
 
+- **Known vulnerabilities in dependencies.** The updater's TLS library (`rustls`) and the bundled
+  SQLite had published advisories; both are updated, along with every other flagged crate that has a
+  fixed release, and the JavaScript build and test tools. Seven advisories are excepted in
+  `deny.toml`, each with its reason: six in a `zip` version the updater pins and opens only after
+  checking the signature, and one saying `chrono` is unmaintained, which still needs replacing.
+
 - **Refusals are written to the audit trail.** The engineering rules have always required it, and
   no released build ever did: the only two refusals that were recorded were capability checks, and
   a local install runs as owner, so neither could be reached. The trail therefore held only what

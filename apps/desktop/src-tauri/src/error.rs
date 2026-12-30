@@ -217,7 +217,7 @@ mod tests {
                 !message.contains("SELECT") && !message.contains("INSERT"),
                 "SQL in: {message}"
             );
-            assert!(!message.is_empty());
+            assert_ne!(message, "");
         }
     }
 

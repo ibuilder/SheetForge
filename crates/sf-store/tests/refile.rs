@@ -77,11 +77,13 @@ fn a_sheet_number_finds_the_drawing_already_filed_under_it_and_not_the_new_one()
         found.iter().map(|document| document.id).collect::<Vec<_>>(),
         vec![filed.existing.id]
     );
-    assert!(filed
-        .store
-        .documents_with_sheet_number(filed.project.id, "A-999", filed.arrived.id)
-        .unwrap()
-        .is_empty());
+    assert_eq!(
+        filed
+            .store
+            .documents_with_sheet_number(filed.project.id, "A-999", filed.arrived.id)
+            .unwrap(),
+        [] as [sf_domain::SourceDocument; 0]
+    );
 }
 
 /// The case that matters. Moved in the wrong order, the cascade would delete the issue itself.

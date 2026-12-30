@@ -132,7 +132,7 @@ mod tests {
     #[test]
     fn a_local_install_has_an_actor_and_owns_its_own_files() {
         let state = AppState::new();
-        assert!(!state.actor().as_str().is_empty());
+        assert_ne!(state.actor().as_str(), "");
         assert_eq!(state.role(), Role::Owner);
         assert!(state.require(Capability::MarkupCreate).is_ok());
     }
